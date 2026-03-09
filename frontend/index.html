@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sahayak AI — Proactive Government Scheme Access Platform. Helping every eligible Indian access their rightful schemes.">
+    <title>सहायक AI | Sahayak AI — Proactive Scheme Access</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <span class="logo-icon">🏛️</span>
+                <div>
+                    <span class="logo-text">सहायक AI</span>
+                    <span class="logo-subtitle">Sahayak AI</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" class="nav-link active" data-page="landing">
+                <span class="nav-icon">🏠</span> Home
+            </a>
+            <a href="#" class="nav-link" data-page="alerts">
+                <span class="nav-icon">🔔</span> Proactive Alerts
+            </a>
+            <a href="#" class="nav-link" data-page="beneficiary">
+                <span class="nav-icon">🎤</span> Voice Query
+            </a>
+            <a href="#" class="nav-link" data-page="documents">
+                <span class="nav-icon">📄</span> Document Audit
+            </a>
+            <a href="#" class="nav-link" data-page="csc">
+                <span class="nav-icon">🖥️</span> CSC Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="schemes">
+                <span class="nav-icon">📋</span> Scheme Explorer
+            </a>
+        </div>
+        <div class="nav-actions">
+            <div class="offline-badge" id="offlineBadge" style="display:none;">
+                <span class="offline-dot"></span> Offline
+            </div>
+            <button class="nav-btn" id="offlineToggle" title="Toggle Offline Mode">
+                <span>📡</span>
+            </button>
+            <button class="nav-btn mobile-menu-btn" id="mobileMenuBtn">
+                <span>☰</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="mainContent">
+        <!-- Pages are loaded dynamically via JS -->
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/speech.js"></script>
+    <script src="/js/components/landing.js"></script>
+    <script src="/js/components/alerts.js"></script>
+    <script src="/js/components/beneficiary.js"></script>
+    <script src="/js/components/document-audit.js"></script>
+    <script src="/js/components/csc-dashboard.js"></script>
+    <script src="/js/components/scheme-browser.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>

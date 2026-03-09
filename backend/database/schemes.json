@@ -1,0 +1,394 @@
+[
+  {
+    "scheme_id": "PM_KISAN_2024",
+    "name": "PM-Kisan Samman Nidhi",
+    "name_hi": "पीएम-किसान सम्मान निधि",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "agriculture",
+    "benefit": "₹6,000/year in 3 installments of ₹2,000 each",
+    "benefit_amount": 6000,
+    "description": "Income support to all landholding farmer families to supplement their financial needs for procuring various inputs related to agriculture.",
+    "eligibility_rules": [
+      {"field": "land_ownership", "operator": "eq", "value": true, "label": "Must own cultivable land"},
+      {"field": "annual_income", "operator": "lte", "value": 200000, "label": "Annual family income ≤ ₹2,00,000"},
+      {"field": "government_employee", "operator": "eq", "value": false, "label": "Not a government employee"},
+      {"field": "income_tax_payer", "operator": "eq", "value": false, "label": "Not an income tax payer"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob", "address"], "mandatory": true},
+      {"doc_type": "land_record", "label": "Land Ownership Record (Khatauni)", "field_checks": ["owner_name", "parcel_id", "area_hectares"], "cross_check": {"field": "owner_name", "match_with": "aadhaar.name"}, "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook / Cancelled Cheque", "field_checks": ["account_holder_name", "account_number", "ifsc_code"], "cross_check": {"field": "account_holder_name", "match_with": "aadhaar.name"}, "mandatory": true}
+    ],
+    "life_event_triggers": ["land_registration", "crop_sowing_registration"],
+    "application_url": "https://pmkisan.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_MATRU_VANDANA",
+    "name": "PM Matru Vandana Yojana (PMMVY)",
+    "name_hi": "प्रधानमंत्री मातृ वंदना योजना",
+    "ministry": "Ministry of Women and Child Development",
+    "category": "women_child",
+    "benefit": "₹5,000 in 3 installments for first living child",
+    "benefit_amount": 5000,
+    "description": "Cash incentive for pregnant women and lactating mothers for the first living child to partially compensate wage loss during pregnancy.",
+    "eligibility_rules": [
+      {"field": "gender", "operator": "eq", "value": "female", "label": "Must be a woman"},
+      {"field": "is_pregnant", "operator": "eq", "value": true, "label": "Currently pregnant or recently delivered"},
+      {"field": "first_child", "operator": "eq", "value": true, "label": "First living child"},
+      {"field": "age", "operator": "gte", "value": 19, "label": "Age ≥ 19 years"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "mcp_card", "label": "Mother & Child Protection Card", "field_checks": ["mother_name", "lmp_date", "registration_date"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number", "ifsc_code"], "mandatory": true}
+    ],
+    "life_event_triggers": ["pregnancy_registration"],
+    "application_url": "https://pmmvy.wcd.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "JANANI_SURAKSHA",
+    "name": "Janani Suraksha Yojana (JSY)",
+    "name_hi": "जननी सुरक्षा योजना",
+    "ministry": "Ministry of Health & Family Welfare",
+    "category": "health",
+    "benefit": "₹1,400 (rural) / ₹1,000 (urban) for institutional delivery",
+    "benefit_amount": 1400,
+    "description": "Cash assistance for institutional delivery to reduce maternal and neonatal mortality among BPL pregnant women.",
+    "eligibility_rules": [
+      {"field": "gender", "operator": "eq", "value": "female", "label": "Must be a woman"},
+      {"field": "is_pregnant", "operator": "eq", "value": true, "label": "Pregnant or recently delivered"},
+      {"field": "bpl", "operator": "eq", "value": true, "label": "Below Poverty Line household"},
+      {"field": "age", "operator": "gte", "value": 19, "label": "Age ≥ 19 years"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "bpl_card", "label": "BPL Ration Card", "field_checks": ["family_head_name", "card_number"], "mandatory": true},
+      {"doc_type": "mcp_card", "label": "MCP Card", "field_checks": ["mother_name", "expected_delivery_date"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["pregnancy_registration"],
+    "application_url": "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=841",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_AWAS_GRAMIN",
+    "name": "PM Awas Yojana - Gramin (PMAY-G)",
+    "name_hi": "प्रधानमंत्री आवास योजना - ग्रामीण",
+    "ministry": "Ministry of Rural Development",
+    "category": "housing",
+    "benefit": "₹1,20,000 (plain areas) / ₹1,30,000 (hilly areas) for pucca house construction",
+    "benefit_amount": 120000,
+    "description": "Financial assistance for construction of pucca houses to eligible rural households who are houseless or living in kutcha/dilapidated houses.",
+    "eligibility_rules": [
+      {"field": "residence_type", "operator": "eq", "value": "rural", "label": "Must reside in rural area"},
+      {"field": "has_pucca_house", "operator": "eq", "value": false, "label": "Does not own a pucca house"},
+      {"field": "bpl", "operator": "eq", "value": true, "label": "Below Poverty Line household"},
+      {"field": "annual_income", "operator": "lte", "value": 300000, "label": "Annual income ≤ ₹3,00,000"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob", "address"], "mandatory": true},
+      {"doc_type": "bpl_card", "label": "BPL Card / Antyodaya Card", "field_checks": ["family_head_name", "card_number"], "mandatory": true},
+      {"doc_type": "income_certificate", "label": "Income Certificate", "field_checks": ["applicant_name", "annual_income", "issue_date"], "cross_check": {"field": "applicant_name", "match_with": "aadhaar.name"}, "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number", "ifsc_code"], "mandatory": true},
+      {"doc_type": "land_record", "label": "Land/Plot Ownership Proof", "field_checks": ["owner_name", "plot_area"], "mandatory": false}
+    ],
+    "life_event_triggers": ["housing_damage", "natural_disaster"],
+    "application_url": "https://pmayg.nic.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "AYUSHMAN_BHARAT",
+    "name": "Ayushman Bharat - PM Jan Arogya Yojana (AB-PMJAY)",
+    "name_hi": "आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना",
+    "ministry": "Ministry of Health & Family Welfare",
+    "category": "health",
+    "benefit": "₹5,00,000 per family per year for hospitalization",
+    "benefit_amount": 500000,
+    "description": "Health insurance coverage of ₹5 lakh per family per year for secondary and tertiary care hospitalization to economically vulnerable families.",
+    "eligibility_rules": [
+      {"field": "bpl", "operator": "eq", "value": true, "label": "Identified in SECC database / BPL category"},
+      {"field": "annual_income", "operator": "lte", "value": 200000, "label": "Annual family income ≤ ₹2,00,000"},
+      {"field": "government_employee", "operator": "eq", "value": false, "label": "Not a government employee"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "ration_card", "label": "Ration Card", "field_checks": ["family_head_name", "card_number", "family_members"], "mandatory": true},
+      {"doc_type": "income_certificate", "label": "Income Certificate", "field_checks": ["applicant_name", "annual_income"], "mandatory": false}
+    ],
+    "life_event_triggers": ["hospitalization", "disability_diagnosis"],
+    "application_url": "https://pmjay.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_UJJWALA",
+    "name": "PM Ujjwala Yojana 2.0",
+    "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "category": "energy",
+    "benefit": "Free LPG connection + first refill + stove",
+    "benefit_amount": 1600,
+    "description": "Provides free LPG connections to women from BPL households, replacing unhealthy cooking fuels with clean LPG.",
+    "eligibility_rules": [
+      {"field": "gender", "operator": "eq", "value": "female", "label": "Woman of the household (adult)"},
+      {"field": "bpl", "operator": "eq", "value": true, "label": "BPL household"},
+      {"field": "has_lpg_connection", "operator": "eq", "value": false, "label": "No existing LPG connection in household"},
+      {"field": "age", "operator": "gte", "value": 18, "label": "Age ≥ 18 years"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob", "address"], "mandatory": true},
+      {"doc_type": "bpl_card", "label": "BPL Card / Ration Card", "field_checks": ["family_head_name", "card_number"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["marriage", "new_household_registration"],
+    "application_url": "https://pmuy.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "SUKANYA_SAMRIDDHI",
+    "name": "Sukanya Samriddhi Yojana",
+    "name_hi": "सुकन्या समृद्धि योजना",
+    "ministry": "Ministry of Finance",
+    "category": "women_child",
+    "benefit": "High-interest savings account (8.2% p.a.) for girl child education & marriage",
+    "benefit_amount": 0,
+    "description": "A small deposit scheme for the girl child under 'Beti Bachao Beti Padhao' campaign offering attractive interest rate and tax benefits.",
+    "eligibility_rules": [
+      {"field": "has_girl_child", "operator": "eq", "value": true, "label": "Has a girl child"},
+      {"field": "girl_child_age", "operator": "lte", "value": 10, "label": "Girl child age ≤ 10 years"},
+      {"field": "num_girl_children_accounts", "operator": "lte", "value": 2, "label": "Maximum 2 accounts (one per girl child)"}
+    ],
+    "required_documents": [
+      {"doc_type": "birth_certificate", "label": "Girl Child Birth Certificate", "field_checks": ["child_name", "dob", "parent_names"], "mandatory": true},
+      {"doc_type": "aadhaar", "label": "Parent/Guardian Aadhaar", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "address_proof", "label": "Address Proof", "field_checks": ["name", "address"], "mandatory": true}
+    ],
+    "life_event_triggers": ["birth"],
+    "application_url": "https://www.indiapost.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_FASAL_BIMA",
+    "name": "PM Fasal Bima Yojana (PMFBY)",
+    "name_hi": "प्रधानमंत्री फसल बीमा योजना",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "agriculture",
+    "benefit": "Crop insurance at subsidized premium (1.5-5% of sum insured)",
+    "benefit_amount": 0,
+    "description": "Provides comprehensive crop insurance against non-preventable natural risks from pre-sowing to post-harvest.",
+    "eligibility_rules": [
+      {"field": "occupation", "operator": "eq", "value": "farmer", "label": "Must be a farmer (tenant or owner)"},
+      {"field": "land_ownership", "operator": "eq", "value": true, "label": "Owns or leases agricultural land"},
+      {"field": "has_active_crop", "operator": "eq", "value": true, "label": "Has notified crop in current season"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "land_record", "label": "Land Record / Lease Agreement", "field_checks": ["owner_name", "parcel_id", "area_hectares"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true},
+      {"doc_type": "sowing_certificate", "label": "Sowing Certificate from Patwari", "field_checks": ["farmer_name", "crop_name", "season", "area_sown"], "mandatory": true}
+    ],
+    "life_event_triggers": ["crop_sowing_registration", "crop_loss"],
+    "application_url": "https://pmfby.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "MGNREGA",
+    "name": "Mahatma Gandhi National Rural Employment Guarantee Act",
+    "name_hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना",
+    "ministry": "Ministry of Rural Development",
+    "category": "employment",
+    "benefit": "100 days guaranteed wage employment per household per year",
+    "benefit_amount": 30200,
+    "description": "Guarantees 100 days of wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+    "eligibility_rules": [
+      {"field": "residence_type", "operator": "eq", "value": "rural", "label": "Must reside in rural area"},
+      {"field": "age", "operator": "gte", "value": 18, "label": "Age ≥ 18 years"},
+      {"field": "willing_to_do_manual_work", "operator": "eq", "value": true, "label": "Willing to do unskilled manual work"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob", "address"], "mandatory": true},
+      {"doc_type": "job_card", "label": "MGNREGA Job Card", "field_checks": ["cardholder_name", "card_number", "household_members"], "mandatory": false},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook / Post Office Account", "field_checks": ["account_holder_name", "account_number"], "mandatory": true},
+      {"doc_type": "photo", "label": "Passport Size Photograph", "field_checks": [], "mandatory": true}
+    ],
+    "life_event_triggers": ["job_loss", "drought_declaration"],
+    "application_url": "https://nrega.nic.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_MUDRA",
+    "name": "PM Mudra Yojana (PMMY)",
+    "name_hi": "प्रधानमंत्री मुद्रा योजना",
+    "ministry": "Ministry of Finance",
+    "category": "employment",
+    "benefit": "Collateral-free loans: Shishu (₹50K) / Kishore (₹5L) / Tarun (₹10L)",
+    "benefit_amount": 1000000,
+    "description": "Provides micro-finance loans to non-corporate, non-farm small/micro enterprises for income generating activities.",
+    "eligibility_rules": [
+      {"field": "has_business_plan", "operator": "eq", "value": true, "label": "Has a business plan or existing micro-enterprise"},
+      {"field": "age", "operator": "gte", "value": 18, "label": "Age ≥ 18 years"},
+      {"field": "existing_bank_defaulter", "operator": "eq", "value": false, "label": "Not a defaulter to any bank/FI"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "pan_card", "label": "PAN Card", "field_checks": ["name", "pan_number"], "mandatory": true},
+      {"doc_type": "business_plan", "label": "Business Plan / Project Report", "field_checks": ["applicant_name", "business_type", "loan_amount_requested"], "mandatory": true},
+      {"doc_type": "address_proof", "label": "Address Proof (Business)", "field_checks": ["business_name", "address"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Statement (6 months)", "field_checks": ["account_holder_name", "account_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["business_registration"],
+    "application_url": "https://mudra.org.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "ATAL_PENSION",
+    "name": "Atal Pension Yojana (APY)",
+    "name_hi": "अटल पेंशन योजना",
+    "ministry": "Ministry of Finance",
+    "category": "pension",
+    "benefit": "Guaranteed pension of ₹1,000-₹5,000/month after age 60",
+    "benefit_amount": 60000,
+    "description": "Guaranteed minimum pension scheme for workers in the unorganized sector with government co-contribution.",
+    "eligibility_rules": [
+      {"field": "age", "operator": "gte", "value": 18, "label": "Age ≥ 18 years"},
+      {"field": "age", "operator": "lte", "value": 40, "label": "Age ≤ 40 years"},
+      {"field": "has_bank_account", "operator": "eq", "value": true, "label": "Has a savings bank account"},
+      {"field": "government_employee", "operator": "eq", "value": false, "label": "Not covered under any statutory pension scheme"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number", "ifsc_code"], "mandatory": true},
+      {"doc_type": "mobile_number", "label": "Registered Mobile Number", "field_checks": ["mobile_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["job_registration", "marriage"],
+    "application_url": "https://npscra.nsdl.co.in/scheme-details.php",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_KAUSHAL_VIKAS",
+    "name": "PM Kaushal Vikas Yojana (PMKVY)",
+    "name_hi": "प्रधानमंत्री कौशल विकास योजना",
+    "ministry": "Ministry of Skill Development & Entrepreneurship",
+    "category": "skill_development",
+    "benefit": "Free skill training + certification + ₹8,000 reward on completion",
+    "benefit_amount": 8000,
+    "description": "Enables Indian youth to take up industry-relevant skill training for a better livelihood with certification and monetary reward.",
+    "eligibility_rules": [
+      {"field": "age", "operator": "gte", "value": 15, "label": "Age ≥ 15 years"},
+      {"field": "age", "operator": "lte", "value": 45, "label": "Age ≤ 45 years"},
+      {"field": "is_school_dropout", "operator": "in", "value": [true, false], "label": "School dropout or unemployed youth (open to all)"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "education_certificate", "label": "Last Education Certificate", "field_checks": ["student_name", "qualification"], "mandatory": false},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["school_dropout", "job_loss"],
+    "application_url": "https://pmkvyofficial.org",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "NATIONAL_FAMILY_BENEFIT",
+    "name": "National Family Benefit Scheme (NFBS)",
+    "name_hi": "राष्ट्रीय परिवार लाभ योजना",
+    "ministry": "Ministry of Rural Development",
+    "category": "social_security",
+    "benefit": "₹20,000 lump sum on death of primary breadwinner",
+    "benefit_amount": 20000,
+    "description": "Provides lump sum one-time financial assistance to BPL families on the death of the primary breadwinner.",
+    "eligibility_rules": [
+      {"field": "bpl", "operator": "eq", "value": true, "label": "BPL household"},
+      {"field": "breadwinner_deceased", "operator": "eq", "value": true, "label": "Primary breadwinner has deceased"},
+      {"field": "deceased_age", "operator": "gte", "value": 18, "label": "Deceased was ≥ 18 years"},
+      {"field": "deceased_age", "operator": "lte", "value": 60, "label": "Deceased was ≤ 60 years"}
+    ],
+    "required_documents": [
+      {"doc_type": "death_certificate", "label": "Death Certificate of Breadwinner", "field_checks": ["deceased_name", "date_of_death", "cause"], "mandatory": true},
+      {"doc_type": "aadhaar", "label": "Aadhaar Card (Applicant)", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "bpl_card", "label": "BPL Card", "field_checks": ["family_head_name", "card_number"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true},
+      {"doc_type": "fir_or_postmortem", "label": "FIR / Post Mortem Report (if unnatural death)", "field_checks": ["deceased_name"], "mandatory": false}
+    ],
+    "life_event_triggers": ["death"],
+    "application_url": "https://nsap.nic.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "IGNOAPS",
+    "name": "Indira Gandhi National Old Age Pension Scheme",
+    "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+    "ministry": "Ministry of Rural Development",
+    "category": "pension",
+    "benefit": "₹200-₹500/month pension for elderly BPL citizens",
+    "benefit_amount": 6000,
+    "description": "Monthly pension to BPL citizens aged 60+, with higher amount for those aged 80+.",
+    "eligibility_rules": [
+      {"field": "age", "operator": "gte", "value": 60, "label": "Age ≥ 60 years"},
+      {"field": "bpl", "operator": "eq", "value": true, "label": "Below Poverty Line household"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "age_proof", "label": "Age Proof (if no Aadhaar DOB)", "field_checks": ["name", "dob"], "mandatory": false},
+      {"doc_type": "bpl_card", "label": "BPL Card", "field_checks": ["family_head_name", "card_number"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true}
+    ],
+    "life_event_triggers": ["age_milestone_60"],
+    "application_url": "https://nsap.nic.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  },
+  {
+    "scheme_id": "PM_SVA_NIDHI",
+    "name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "name_hi": "पीएम स्ट्रीट वेंडर्स आत्मनिर्भर निधि",
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "category": "employment",
+    "benefit": "Working capital loan: ₹10,000 (1st term), ₹20,000 (2nd), ₹50,000 (3rd)",
+    "benefit_amount": 50000,
+    "description": "Micro-credit facility for street vendors to resume their livelihoods impacted by COVID-19 lockdowns, with interest subsidy.",
+    "eligibility_rules": [
+      {"field": "occupation", "operator": "eq", "value": "street_vendor", "label": "Must be a street vendor"},
+      {"field": "has_vending_certificate", "operator": "eq", "value": true, "label": "Has vending certificate or letter of recommendation from ULB"},
+      {"field": "age", "operator": "gte", "value": 18, "label": "Age ≥ 18 years"}
+    ],
+    "required_documents": [
+      {"doc_type": "aadhaar", "label": "Aadhaar Card", "field_checks": ["name", "dob"], "mandatory": true},
+      {"doc_type": "vending_certificate", "label": "Vending Certificate / LoR from ULB", "field_checks": ["vendor_name", "certificate_number"], "mandatory": true},
+      {"doc_type": "bank_passbook", "label": "Bank Passbook", "field_checks": ["account_holder_name", "account_number"], "mandatory": true},
+      {"doc_type": "photo", "label": "Passport Size Photograph", "field_checks": [], "mandatory": true}
+    ],
+    "life_event_triggers": ["business_registration"],
+    "application_url": "https://pmsvanidhi.mohua.gov.in",
+    "csc_processable": true,
+    "state": "central",
+    "status": "active"
+  }
+]
